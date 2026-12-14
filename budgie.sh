@@ -63,7 +63,6 @@ step3pacs=(
   thunar-shares-plugin
   thunar-volman
   wireplumber
-  xorg
   zimg
   )
 

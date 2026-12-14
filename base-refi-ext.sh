@@ -10,7 +10,7 @@
 ##      fix the disk variable otherwise you are gonna have a bad time!
 ######
 
-disk="/dev/vda"
+disk="/dev/nvme0n1"
 ENCRYPT=false
 LTS=false
 rootmnt="/mnt"
@@ -263,8 +263,10 @@ EOF
 #  Setup zram
 echo "zram" > "$rootmnt"/etc/modules-load.d/zram.conf
 echo "options zram num_devices=1" > "$rootmnt"/etc/modprobe.d/zram.conf
-echo 'KERNEL=="zram0",ATTR{comp_algorithm}="zstd", ATTR{disksize}="4G" RUN="/usr/bin/mkswap -U clear /dev/zram0", TAG+="systemd"' > "$rootmnt"/etc/udev/rules.d/99-zram.rules
-echo "/dev/zram0     none    swap    sw,pri=100    0 0" >> "$rootmnt"/etc/fstab
+#echo 'KERNEL=="zram0",ATTR{comp_algorithm}="zstd", ATTR{disksize}="4G" RUN="/usr/bin/mkswap -U clear /dev/zram0", TAG+="systemd"' > "$rootmnt"/etc/udev/rules.d/99-zram.rules
+echo 'ACTION=="add", KERNEL=="zram0", ATTR{initstate}=="0", ATTR{comp_algorithm}="zstd", ATTR{disksize}="4G", TAG+="systemd"'
+#echo "/dev/zram0     none    swap    sw,pri=100    0 0" >> "$rootmnt"/etc/fstab
+echo -e "/dev/zram0\tnone\tswap\tdefaults,discard,pri=100,x-systemd.makefs\t0 0" >> /etc/fstab
 
 #  Add user
 arch-chroot "$rootmnt" useradd -m -p "$USERPASSWORD" "$USERNAME"
