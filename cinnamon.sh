@@ -37,10 +37,11 @@ step3pacs=(
   avahi
   cinnamon
   cups
-  exfat
+  exfatprogs
   fastfetch
   firefox
   flameshot
+  ghostty
   gvfs
   gvfs-dnssd
   gvfs-nfs
@@ -55,15 +56,11 @@ step3pacs=(
   lightdm-slick-greeter
   nfs-utils
   obsidian-icon-theme
-  pipewire
   pipewire-alsa
-  pipewire-jack
-  pipewire-pulse
   pipewire-x11-bell
   pipewire-zeroconf
   pkgfile
   terminator
-  wireplumber
   yay
   zimg
   )
